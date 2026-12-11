@@ -11,7 +11,7 @@ export const PMAMM_FEE_BPS = 200;
 export const PMAMM_MIN_MARKET_DURATION_S = 300;
 
 /** Predict mock USDC on devnet. Both legs settle in it on devnet. */
-export const MUSDC_MINT_DEVNET = "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ";
+export const MUSDC_MINT_DEVNET = "5vy1NV2ffjn7ZSuCD727tNusJQo7NhQgsRgJnQ5ZqKzk";
 export const MUSDC_DECIMALS = 6;
 export const MUSDC_FAUCET_URL = "https://pm-amm-devnet.vercel.app/api/faucet";
 /** The faucet pays 1,000 mUSDC once per hour per wallet. */
@@ -61,7 +61,7 @@ export const WINDOW_DEFAULTS = {
 
 /** Stocks flow, test tokens (PRD-stocks §3.1). Env overrides: SPOT_SPREAD_BPS, SPOT_MAX_USD. */
 export const SPOT_DEFAULTS = {
-  programId: "Cmk8HfFGD4wBNaFJtKGVns4ziAmLRo4bHnKPftSgHkNp",
+  programId: "sMu8U4xut6BpfxmHRt9L1hD9BRv5aKgevS5AerFrCbC",
   /** Spread in session / off-hours (weekend mark is Phoenix-internal, R7). */
   spreadSessionBps: 30,
   spreadOffhoursBps: 80,
@@ -81,7 +81,7 @@ export const SPOT_DEFAULTS = {
 
 /** Holder vault (PRD-stocks §3.2). Env overrides: VAULT_SHORT_LEV, VAULT_BUFFER_BPS, VAULT_MAX_USD. */
 export const VAULT_DEFAULTS = {
-  programId: "HB4DGRJw3Bxgemg9Zc74fgw8EiKQzPyBaXi7azPsNpUy",
+  programId: "EQm6QCiX1zHDhvDpx52Q9HZRdeDe1tgiqTv5h85Qoza7",
   /** Hedge short leverage, bps of 1x. */
   shortLevBps: 20_000,
   /** USDC buffer the keeper keeps per vault, bps of deposited tokens' value (seeded by the desk). */

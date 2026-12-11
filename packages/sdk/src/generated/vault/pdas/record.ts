@@ -26,7 +26,7 @@ export async function findRecordPda(
 ): Promise<ProgramDerivedAddress> {
   const {
     programAddress:
-      programAddressInput = "HB4DGRJw3Bxgemg9Zc74fgw8EiKQzPyBaXi7azPsNpUy" as Address<"HB4DGRJw3Bxgemg9Zc74fgw8EiKQzPyBaXi7azPsNpUy">,
+      programAddressInput = "EQm6QCiX1zHDhvDpx52Q9HZRdeDe1tgiqTv5h85Qoza7" as Address<"EQm6QCiX1zHDhvDpx52Q9HZRdeDe1tgiqTv5h85Qoza7">,
   } = config;
   const programAddress =
     typeof programAddressInput === "string" ? programAddressInput : programAddressInput.address;

@@ -27,7 +27,7 @@ export async function findPositionPda(
 ): Promise<ProgramDerivedAddress> {
   const {
     programAddress:
-      programAddressInput = "FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba" as Address<"FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba">,
+      programAddressInput = "8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3" as Address<"8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3">,
   } = config;
   const programAddress =
     typeof programAddressInput === "string" ? programAddressInput : programAddressInput.address;

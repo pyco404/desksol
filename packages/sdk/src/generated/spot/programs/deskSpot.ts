@@ -86,7 +86,7 @@ import {
 import { findConfigPda, findWalletPda } from "../pdas/index.js";
 
 export const DESK_SPOT_PROGRAM_ADDRESS =
-  "Cmk8HfFGD4wBNaFJtKGVns4ziAmLRo4bHnKPftSgHkNp" as Address<"Cmk8HfFGD4wBNaFJtKGVns4ziAmLRo4bHnKPftSgHkNp">;
+  "sMu8U4xut6BpfxmHRt9L1hD9BRv5aKgevS5AerFrCbC" as Address<"sMu8U4xut6BpfxmHRt9L1hD9BRv5aKgevS5AerFrCbC">;
 
 export enum DeskSpotAccount {
   Config,
@@ -279,7 +279,7 @@ export function identifyDeskSpotInstruction(
 }
 
 export type ParsedDeskSpotInstruction<
-  TProgram extends string = "Cmk8HfFGD4wBNaFJtKGVns4ziAmLRo4bHnKPftSgHkNp",
+  TProgram extends string = "sMu8U4xut6BpfxmHRt9L1hD9BRv5aKgevS5AerFrCbC",
 > =
   | ({ instructionType: DeskSpotInstruction.Buy } & ParsedBuyInstruction<TProgram>)
   | ({ instructionType: DeskSpotInstruction.FundReserve } & ParsedFundReserveInstruction<TProgram>)

@@ -36,12 +36,12 @@ import { roleSigner, rpc, send } from "../lib/kit.js";
 
 const BASE = process.env.API ?? "http://localhost:8788";
 const SYMBOL = process.env.SYMBOL ?? "AMD";
-const MINT = address(process.env.MUSDC_MINT ?? "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ");
-const ROUTER = address(process.env.DESK_ROUTER_PROGRAM_ID ?? "CaTBesYqZ4siccy7bPcTPBvpJLQVv16Gf91uhVjhqfRE");
-const SIM = address(process.env.DESK_PERP_SIM_PROGRAM_ID ?? "FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba");
+const MINT = address(process.env.MUSDC_MINT ?? "5vy1NV2ffjn7ZSuCD727tNusJQo7NhQgsRgJnQ5ZqKzk");
+const ROUTER = address(process.env.DESK_ROUTER_PROGRAM_ID ?? "C2Zd81cDDYVTBggZmcpBkMkdGhy8PDH7hP1ws7NgnuR7");
+const SIM = address(process.env.DESK_PERP_SIM_PROGRAM_ID ?? "8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3");
 const api = deskApi(BASE);
 const PAY_WITH = process.env.PAY_WITH?.toUpperCase() || null;
-const VAULT = address(process.env.DESK_VAULT_PROGRAM_ID || "HB4DGRJw3Bxgemg9Zc74fgw8EiKQzPyBaXi7azPsNpUy");
+const VAULT = address(process.env.DESK_VAULT_PROGRAM_ID || "EQm6QCiX1zHDhvDpx52Q9HZRdeDe1tgiqTv5h85Qoza7");
 const TOKEN = address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
 const j = (d: unknown) => (typeof d === "string" ? d : JSON.stringify(d, (_, v) => (typeof v === "bigint" ? v.toString() : v)));
 const results: { check: string; ok: boolean }[] = [];

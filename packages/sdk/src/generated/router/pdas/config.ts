@@ -19,7 +19,7 @@ export async function findConfigPda(
 ): Promise<ProgramDerivedAddress> {
   const {
     programAddress:
-      programAddressInput = "CaTBesYqZ4siccy7bPcTPBvpJLQVv16Gf91uhVjhqfRE" as Address<"CaTBesYqZ4siccy7bPcTPBvpJLQVv16Gf91uhVjhqfRE">,
+      programAddressInput = "C2Zd81cDDYVTBggZmcpBkMkdGhy8PDH7hP1ws7NgnuR7" as Address<"C2Zd81cDDYVTBggZmcpBkMkdGhy8PDH7hP1ws7NgnuR7">,
   } = config;
   const programAddress =
     typeof programAddressInput === "string" ? programAddressInput : programAddressInput.address;

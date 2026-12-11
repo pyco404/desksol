@@ -6,7 +6,8 @@
 import "dotenv/config";
 import {
   appendTransactionMessageInstructions,
-  createSolanaRpc,
+  createDefaultRpcTransport,
+  createSolanaRpcFromTransport,
   createTransactionMessage,
   getBase64EncodedWireTransaction,
   getSignatureFromTransaction,
@@ -20,7 +21,21 @@ import {
 } from "@solana/kit";
 
 export const RPC_URL = process.env.RPC_URL ?? "https://api.devnet.solana.com";
-export const rpc = createSolanaRpc(RPC_URL);
+const baseTransport = createDefaultRpcTransport({ url: RPC_URL });
+/** Public devnet RPC rate-limits bursts (HTTP 429): back off and retry instead of failing. */
+const retryingTransport: typeof baseTransport = async (req) => {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await baseTransport(req);
+    } catch (e) {
+      const is429 = /429|Too Many Requests/i.test(String((e as Error)?.message ?? e)) ||
+        (e as { context?: { __code?: number } })?.context?.__code === 8100002;
+      if (!is429 || attempt >= 8) throw e;
+      await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
+    }
+  }
+};
+export const rpc = createSolanaRpcFromTransport(retryingTransport);
 
 export async function message(ixs: Instruction[], payer: KeyPairSigner) {
   const { value: blockhash } = await rpc.getLatestBlockhash().send();

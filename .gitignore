@@ -5,6 +5,7 @@ dist
 .env.*
 !.env.example
 keys/*.json
+keys/**/*.json
 target
 test-ledger
 .DS_Store

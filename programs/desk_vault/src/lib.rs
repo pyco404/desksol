@@ -27,7 +27,7 @@ pub use refund::*;
 pub use state::*;
 pub use user::*;
 
-declare_id!("HB4DGRJw3Bxgemg9Zc74fgw8EiKQzPyBaXi7azPsNpUy");
+declare_id!("EQm6QCiX1zHDhvDpx52Q9HZRdeDe1tgiqTv5h85Qoza7");
 
 #[program]
 pub mod desk_vault {

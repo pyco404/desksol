@@ -95,7 +95,7 @@ import {
 import { findConfigPda, findPositionPda, findVaultPda } from "../pdas/index.js";
 
 export const DESK_PERP_SIM_PROGRAM_ADDRESS =
-  "FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba" as Address<"FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba">;
+  "8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3" as Address<"8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3">;
 
 export enum DeskPerpSimAccount {
   Config,
@@ -338,7 +338,7 @@ export function identifyDeskPerpSimInstruction(
 }
 
 export type ParsedDeskPerpSimInstruction<
-  TProgram extends string = "FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba",
+  TProgram extends string = "8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3",
 > =
   | ({ instructionType: DeskPerpSimInstruction.Close } & ParsedCloseInstruction<TProgram>)
   | ({ instructionType: DeskPerpSimInstruction.FundVault } & ParsedFundVaultInstruction<TProgram>)

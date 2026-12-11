@@ -65,7 +65,7 @@ try {
   // 3. Refund window: two concurrent calls → one window; book has no Up/Down market
   const [w1, w2] = await Promise.all([api.refundWindow(SYMBOL), api.refundWindow(SYMBOL)]);
   check("refund window idempotent (concurrent)", w1.hourId === w2.hourId, { w1, w2: w2.hourId });
-  const routerProgram = address(process.env.DESK_ROUTER_PROGRAM_ID ?? "CaTBesYqZ4siccy7bPcTPBvpJLQVv16Gf91uhVjhqfRE");
+  const routerProgram = address(process.env.DESK_ROUTER_PROGRAM_ID ?? "C2Zd81cDDYVTBggZmcpBkMkdGhy8PDH7hP1ws7NgnuR7");
   const book = await router.fetchHourBook(rpc(), await hourBookAddress(routerProgram, SYMBOL, BigInt(Date.parse(w1.startTs) / 1000)));
   const len = Number(book.data.endTs - book.data.hourStart);
   check("window book: no Up/Down market, ~4 h", book.data.updownMarket === "11111111111111111111111111111111" && len > 3 * 3600 && len <= 4 * 3600, { updown: book.data.updownMarket, lenS: len, open: Number(book.data.openE8) / 1e8 });

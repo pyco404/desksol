@@ -7,16 +7,16 @@ resolution = true
 skip-lint = false
 
 [programs.devnet]
-desk_perp_sim = "FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba"
-desk_router = "CaTBesYqZ4siccy7bPcTPBvpJLQVv16Gf91uhVjhqfRE"
-desk_spot = "Cmk8HfFGD4wBNaFJtKGVns4ziAmLRo4bHnKPftSgHkNp"
-desk_vault = "HB4DGRJw3Bxgemg9Zc74fgw8EiKQzPyBaXi7azPsNpUy"
+desk_perp_sim = "8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3"
+desk_router = "C2Zd81cDDYVTBggZmcpBkMkdGhy8PDH7hP1ws7NgnuR7"
+desk_spot = "sMu8U4xut6BpfxmHRt9L1hD9BRv5aKgevS5AerFrCbC"
+desk_vault = "EQm6QCiX1zHDhvDpx52Q9HZRdeDe1tgiqTv5h85Qoza7"
 
 [programs.localnet]
-desk_perp_sim = "FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba"
-desk_router = "CaTBesYqZ4siccy7bPcTPBvpJLQVv16Gf91uhVjhqfRE"
-desk_spot = "Cmk8HfFGD4wBNaFJtKGVns4ziAmLRo4bHnKPftSgHkNp"
-desk_vault = "HB4DGRJw3Bxgemg9Zc74fgw8EiKQzPyBaXi7azPsNpUy"
+desk_perp_sim = "8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3"
+desk_router = "C2Zd81cDDYVTBggZmcpBkMkdGhy8PDH7hP1ws7NgnuR7"
+desk_spot = "sMu8U4xut6BpfxmHRt9L1hD9BRv5aKgevS5AerFrCbC"
+desk_vault = "EQm6QCiX1zHDhvDpx52Q9HZRdeDe1tgiqTv5h85Qoza7"
 
 [provider]
 cluster = "devnet"

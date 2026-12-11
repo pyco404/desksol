@@ -17,7 +17,7 @@ use anchor_lang::prelude::*;
 pub use instructions::*;
 pub use state::*;
 
-declare_id!("FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba");
+declare_id!("8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3");
 
 #[program]
 pub mod desk_perp_sim {

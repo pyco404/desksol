@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/desk_perp_sim.json`.
  */
 export type DeskPerpSim = {
-  "address": "FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba",
+  "address": "8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3",
   "metadata": {
     "name": "deskPerpSim",
     "version": "0.1.0",

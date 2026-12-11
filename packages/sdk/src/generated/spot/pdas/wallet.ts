@@ -25,7 +25,7 @@ export async function findWalletPda(
 ): Promise<ProgramDerivedAddress> {
   const {
     programAddress:
-      programAddressInput = "Cmk8HfFGD4wBNaFJtKGVns4ziAmLRo4bHnKPftSgHkNp" as Address<"Cmk8HfFGD4wBNaFJtKGVns4ziAmLRo4bHnKPftSgHkNp">,
+      programAddressInput = "sMu8U4xut6BpfxmHRt9L1hD9BRv5aKgevS5AerFrCbC" as Address<"sMu8U4xut6BpfxmHRt9L1hD9BRv5aKgevS5AerFrCbC">,
   } = config;
   const programAddress =
     typeof programAddressInput === "string" ? programAddressInput : programAddressInput.address;

@@ -126,7 +126,7 @@ import {
 import { findConfigPda, findCoverPda, findHourConfigPda, findLinkPda } from "../pdas/index.js";
 
 export const DESK_ROUTER_PROGRAM_ADDRESS =
-  "CaTBesYqZ4siccy7bPcTPBvpJLQVv16Gf91uhVjhqfRE" as Address<"CaTBesYqZ4siccy7bPcTPBvpJLQVv16Gf91uhVjhqfRE">;
+  "C2Zd81cDDYVTBggZmcpBkMkdGhy8PDH7hP1ws7NgnuR7" as Address<"C2Zd81cDDYVTBggZmcpBkMkdGhy8PDH7hP1ws7NgnuR7">;
 
 export enum DeskRouterAccount {
   Config,
@@ -573,7 +573,7 @@ export function identifyDeskRouterInstruction(
 }
 
 export type ParsedDeskRouterInstruction<
-  TProgram extends string = "CaTBesYqZ4siccy7bPcTPBvpJLQVv16Gf91uhVjhqfRE",
+  TProgram extends string = "C2Zd81cDDYVTBggZmcpBkMkdGhy8PDH7hP1ws7NgnuR7",
 > =
   | ({ instructionType: DeskRouterInstruction.ClaimCover } & ParsedClaimCoverInstruction<TProgram>)
   | ({ instructionType: DeskRouterInstruction.ClaimHour } & ParsedClaimHourInstruction<TProgram>)

@@ -21,7 +21,7 @@ const AMOUNT = BigInt(Math.round(Number(process.env.TRADER_AMOUNT_USD ?? 2) * 1e
 const PM = "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y";
 
 const routerProgram = address(process.env.DESK_ROUTER_PROGRAM_ID!);
-const mint = address(process.env.MUSDC_MINT ?? "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ");
+const mint = address(process.env.MUSDC_MINT ?? "5vy1NV2ffjn7ZSuCD727tNusJQo7NhQgsRgJnQ5ZqKzk");
 const { db, close } = createDb(process.env.DATABASE_URL!);
 const trader = await roleSigner(ROLE);
 const creator = await roleSigner("resolver");

@@ -22,7 +22,7 @@ pub use admin::*;
 pub use state::*;
 pub use trade::*;
 
-declare_id!("Cmk8HfFGD4wBNaFJtKGVns4ziAmLRo4bHnKPftSgHkNp");
+declare_id!("sMu8U4xut6BpfxmHRt9L1hD9BRv5aKgevS5AerFrCbC");
 
 #[program]
 pub mod desk_spot {

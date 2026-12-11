@@ -72,7 +72,7 @@ export type MarginSettleInstruction<
   TAccountSimPosition extends string | AccountMeta<string> = string,
   TAccountSimVault extends string | AccountMeta<string> = string,
   TAccountSimProgram extends string | AccountMeta<string> =
-    "FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba",
+    "8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3",
   TAccountTokenProgram extends string | AccountMeta<string> =
     "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
   TRemainingAccounts extends readonly AccountMeta<string>[] = [],
@@ -349,7 +349,7 @@ export async function getMarginSettleInstructionAsync<
   }
   if (!accounts.simProgram.value) {
     accounts.simProgram.value =
-      "FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba" as Address<"FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba">;
+      "8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3" as Address<"8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3">;
   }
 
   return Object.freeze({
@@ -615,7 +615,7 @@ export function getMarginSettleInstruction<
   }
   if (!accounts.simProgram.value) {
     accounts.simProgram.value =
-      "FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba" as Address<"FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba">;
+      "8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3" as Address<"8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3">;
   }
 
   return Object.freeze({

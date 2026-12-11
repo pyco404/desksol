@@ -75,7 +75,7 @@ export type MarginOpenInstruction<
   TAccountSimPosition extends string | AccountMeta<string> = string,
   TAccountSimVault extends string | AccountMeta<string> = string,
   TAccountSimProgram extends string | AccountMeta<string> =
-    "FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba",
+    "8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3",
   TAccountTokenProgram extends string | AccountMeta<string> =
     "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
   TAccountAssociatedTokenProgram extends string | AccountMeta<string> =
@@ -398,7 +398,7 @@ export async function getMarginOpenInstructionAsync<
   }
   if (!accounts.simProgram.value) {
     accounts.simProgram.value =
-      "FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba" as Address<"FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba">;
+      "8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3" as Address<"8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3">;
   }
   if (!accounts.associatedTokenProgram.value) {
     accounts.associatedTokenProgram.value =
@@ -690,7 +690,7 @@ export function getMarginOpenInstruction<
   }
   if (!accounts.simProgram.value) {
     accounts.simProgram.value =
-      "FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba" as Address<"FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba">;
+      "8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3" as Address<"8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3">;
   }
   if (!accounts.associatedTokenProgram.value) {
     accounts.associatedTokenProgram.value =

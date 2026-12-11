@@ -27,7 +27,7 @@ use anchor_lang::prelude::*;
 pub use instructions::*;
 pub use state::*;
 
-declare_id!("CaTBesYqZ4siccy7bPcTPBvpJLQVv16Gf91uhVjhqfRE");
+declare_id!("C2Zd81cDDYVTBggZmcpBkMkdGhy8PDH7hP1ws7NgnuR7");
 
 #[program]
 pub mod desk_router {

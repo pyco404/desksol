@@ -44,7 +44,7 @@ import { MUSDC_MINT_DEVNET, TX_SIZE_LIMIT } from "@desk/shared";
 
 const programs = {
   router: router.DESK_ROUTER_PROGRAM_ADDRESS,
-  sim: address("FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba"),
+  sim: address("8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3"),
   pm: PMAMM_PROGRAM_ADDRESS,
 };
 const mint = address(MUSDC_MINT_DEVNET);

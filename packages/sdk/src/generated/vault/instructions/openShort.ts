@@ -65,7 +65,7 @@ export type OpenShortInstruction<
   TAccountSimVault extends string | AccountMeta<string> = string,
   TAccountUsdcMint extends string | AccountMeta<string> = string,
   TAccountSimProgram extends string | AccountMeta<string> =
-    "FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba",
+    "8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3",
   TAccountTokenProgram extends string | AccountMeta<string> =
     "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
   TAccountSystemProgram extends string | AccountMeta<string> = "11111111111111111111111111111111",
@@ -270,7 +270,7 @@ export async function getOpenShortInstructionAsync<
   }
   if (!accounts.simProgram.value) {
     accounts.simProgram.value =
-      "FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba" as Address<"FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba">;
+      "8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3" as Address<"8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3">;
   }
   if (!accounts.tokenProgram.value) {
     accounts.tokenProgram.value =
@@ -479,7 +479,7 @@ export function getOpenShortInstruction<
   // Resolve default values.
   if (!accounts.simProgram.value) {
     accounts.simProgram.value =
-      "FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba" as Address<"FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba">;
+      "8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3" as Address<"8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3">;
   }
   if (!accounts.tokenProgram.value) {
     accounts.tokenProgram.value =

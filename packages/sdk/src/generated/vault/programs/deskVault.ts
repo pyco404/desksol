@@ -126,7 +126,7 @@ import {
 } from "../pdas/index.js";
 
 export const DESK_VAULT_PROGRAM_ADDRESS =
-  "HB4DGRJw3Bxgemg9Zc74fgw8EiKQzPyBaXi7azPsNpUy" as Address<"HB4DGRJw3Bxgemg9Zc74fgw8EiKQzPyBaXi7azPsNpUy">;
+  "EQm6QCiX1zHDhvDpx52Q9HZRdeDe1tgiqTv5h85Qoza7" as Address<"EQm6QCiX1zHDhvDpx52Q9HZRdeDe1tgiqTv5h85Qoza7">;
 
 export enum DeskVaultAccount {
   Config,
@@ -513,7 +513,7 @@ export function identifyDeskVaultInstruction(
 }
 
 export type ParsedDeskVaultInstruction<
-  TProgram extends string = "HB4DGRJw3Bxgemg9Zc74fgw8EiKQzPyBaXi7azPsNpUy",
+  TProgram extends string = "EQm6QCiX1zHDhvDpx52Q9HZRdeDe1tgiqTv5h85Qoza7",
 > =
   | ({
       instructionType: DeskVaultInstruction.AccrueFunding;
