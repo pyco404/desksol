@@ -7,7 +7,8 @@
   },
   "scripts": {
     "dev": "pnpm dev:prep && turbo run dev --env-mode=loose --filter=@desk/api --filter=@desk/workers --filter=frontend",
-    "dev:app": "pnpm dev:prep && turbo run dev --env-mode=loose --filter=@desk/api --filter=frontend",
+    "dev:local": "pnpm --filter @desk/db migrate && turbo run build --filter=./packages/* && turbo run dev --env-mode=loose --filter=@desk/api --filter=@desk/workers --filter=frontend",
+    "dev:app":"pnpm dev:prep && turbo run dev --env-mode=loose --filter=@desk/api --filter=frontend",
     "dev:prep": "pnpm infra:up && pnpm --filter @desk/db migrate && turbo run build --filter=./packages/*",
     "build": "turbo run build",
     "test": "turbo run test",

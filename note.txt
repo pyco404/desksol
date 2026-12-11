@@ -1,0 +1,62 @@
+desk.sol - running the web app locally
+=======================================
+
+Run everything from the project folder:
+  cd ~/Desktop/desksol
+
+
+ONE-TIME SETUP (already done on this machine)
+---------------------------------------------
+
+# pnpm (if "pnpm: command not found" in a new terminal)
+corepack enable --install-directory ~/.local/bin pnpm
+
+# Redis
+sudo apt install redis-server
+sudo systemctl enable --now redis-server
+
+# Postgres user + database (Postgres 16 is already installed)
+sudo -u postgres psql -c "CREATE USER desk WITH PASSWORD 'desk';" -c "CREATE DATABASE desk OWNER desk;"
+
+# Project
+cp .env.example .env
+pnpm install
+pnpm keys          # devnet keypairs into keys/
+pnpm fund          # SOL faucet is often down; fund via https://faucet.solana.com instead
+
+
+EVERY TIME: START THE APP
+-------------------------
+
+# Make sure Postgres and Redis are running (they start on boot)
+sudo systemctl start postgresql redis-server
+
+# Start API (:8787) + workers + website (:3000)
+pnpm dev:local
+
+# Open in browser
+http://localhost:3000
+
+# Stop: Ctrl+C in that terminal
+
+
+OTHER OPTIONS
+-------------
+
+# Website only (pages load but show "didn't load" without the API)
+pnpm --filter frontend dev
+
+# Backend only (API + workers)
+pnpm exec turbo run dev --env-mode=loose --filter=@desk/api --filter=@desk/workers
+
+# "Another next dev server is already running" / port in use
+#   kill the PID it prints, e.g.:  kill 113579
+
+# Do NOT use "pnpm dev" - it needs Docker, which isn't installed.
+
+
+KNOWN LIMITATION
+----------------
+Markets stay empty and workers log "NotOracleAuthority": the program IDs in .env
+belong to the original author's devnet deployment, which doesn't accept our keys.
+Fix = deploy our own programs (programs/) and put the new IDs in .env.
