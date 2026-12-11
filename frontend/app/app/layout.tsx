@@ -33,6 +33,7 @@ export default function AppLayout({ children }: LayoutProps<"/app">) {
             <nav aria-label="Legal">
               <Link href="/terms">Terms</Link>
               <Link href="/privacy">Privacy</Link>
+              <a href="https://x.com/deskdotsol" target="_blank" rel="noopener noreferrer">X</a>
             </nav>
           </div>
         </footer>

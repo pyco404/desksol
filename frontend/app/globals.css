@@ -455,7 +455,7 @@ body::before {
 
 /* ---- Footer v2: ruled columns, a giant wordmark filled with the hero field, legal line ---- */
 .footer { display: block; padding: 0; margin: 0; max-width: none; border-top: 1px solid rgb(231 233 214 / 0.1); font-size: 0.92rem; overflow: hidden; }
-.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; margin: 0 var(--gutter); border-bottom: 1px solid rgb(231 233 214 / 0.1); }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; margin: 0 var(--gutter); border-bottom: 1px solid rgb(231 233 214 / 0.1); }
 .footer-top > * { padding: clamp(36px, 6vh, 64px) clamp(20px, 3vw, 40px); }
 .footer-top > * + * { border-left: 1px solid rgb(231 233 214 / 0.1); }
 .footer-brand { display: grid; gap: 14px; align-content: start; justify-items: start; }
@@ -477,7 +477,7 @@ body::before {
 .footer-copy { margin: 0; white-space: nowrap; display: flex; gap: 20px; }
 .footer-top-link { color: #e7e9d6; text-decoration: none; }
 @media (max-width: 760px) {
-  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
   .footer-top > * + * { border-left: 0; }
   .footer-col + .footer-col { border-left: 1px solid rgb(231 233 214 / 0.1); }

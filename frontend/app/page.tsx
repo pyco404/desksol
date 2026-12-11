@@ -117,6 +117,10 @@ export default function Home() {
             <Link href="/terms">Terms of Service</Link>
             <Link href="/privacy">Privacy Policy</Link>
           </nav>
+          <nav aria-label="Follow" className="footer-col">
+            <p>Follow</p>
+            <a href="https://x.com/deskdotsol" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+          </nav>
         </div>
         <p className="footer-giant" aria-hidden="true">desk.sol</p>
         <div className="footer-bottom">

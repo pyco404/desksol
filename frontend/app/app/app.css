@@ -1240,10 +1240,9 @@ button.mk-row:focus-visible { outline: 2px solid var(--signal); outline-offset: 
 .next-tk { display: inline-flex; vertical-align: -0.12em; margin-right: 0.3em; }
 .next-tk .ticker { width: 0.9em; height: 0.9em; border-radius: 0.22em; font-size: inherit; }
 .next-tk .ticker img { width: 62%; height: 62%; }
-/* Text badges (no logo): shrink the letters to fit; the badge stays 0.9em of the headline
-   (0.25 × 3.6, 0.36 × 2.5). Metals are two letters, so they can be larger. */
-.next-tk .ticker-mono { font-size: 0.25em; width: 3.6em; height: 3.6em; border-radius: 0.88em; }
-.next-tk .ticker-metal { font-size: 0.36em; width: 2.5em; height: 2.5em; border-radius: 0.61em; }
+/* The badge (and a text ticker's oversized letters) sits behind the headline, never over it. */
+.next-h { position: relative; isolation: isolate; }
+.next-tk { position: relative; z-index: -1; }
 .tm-bar { padding-top: clamp(24px, 4vh, 36px); }
 .tm.cal { padding-top: clamp(20px, 3vh, 28px); }
 .tm-row { width: 100%; display: grid; grid-template-columns: minmax(0, 2fr) minmax(96px, 0.8fr) minmax(80px, 0.7fr) minmax(96px, 0.8fr) minmax(104px, 0.8fr) 92px 36px; align-items: center; gap: 16px; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; position: relative; }
