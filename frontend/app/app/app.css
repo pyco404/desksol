@@ -454,6 +454,7 @@
 /* footer */
 .afoot { margin-top: auto; border-top: 1px solid var(--line); }
 .afoot-in { display: flex; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 26px; font-size: 0.82rem; color: var(--ash); }
+.afoot .afoot-ca { flex-basis: 100%; }
 .afoot nav { display: flex; gap: 20px; flex-wrap: wrap; }
 .afoot a { color: var(--paper-2); text-decoration: none; }
 .afoot a:hover { color: var(--paper); }

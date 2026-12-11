@@ -61,7 +61,7 @@ export function Nav() {
             </li>
           ))}
         </ul>
-        <Link href="/offline" className="nav-cta">
+        <Link href="/app" className="nav-cta">
           Open the app <span aria-hidden="true">→</span>
         </Link>
         <button className="nav-burger" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
@@ -73,7 +73,7 @@ export function Nav() {
           {LINKS.map((l) => (
             <a key={l.id} href={`#${l.id}`}>{l.label}</a>
           ))}
-          <Link href="/offline" className="btn btn-paper">Open the app</Link>
+          <Link href="/app" className="btn btn-paper">Open the app</Link>
         </div>
       )}
     </header>

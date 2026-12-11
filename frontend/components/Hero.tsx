@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { CaBox } from "./CaBox";
 import { Mark } from "./Mark";
 import { StockCycler } from "./StockCycler";
 import { ShaderImage, type ShaderHandle } from "./ShaderImage";
@@ -81,9 +82,10 @@ export function Hero() {
         <div className="hero-side">
           <p className="hero-sub">Long Nvidia. Short Tesla. Protect any trade in one tap. Get liquidated, get paid.</p>
           <div className="hero-ctas">
-            <Link href="/offline" className="btn btn-paper">Open the app</Link>
+            <Link href="/app" className="btn btn-paper">Open the app</Link>
             <a href="#how" className="btn btn-ghost">How it works</a>
           </div>
+          <CaBox />
         </div>
       </div>
     </section>

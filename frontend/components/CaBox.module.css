@@ -1,0 +1,19 @@
+.addr { margin-top: 20px; max-width: 520px; padding: 14px 16px; border: 0; border-radius: 8px; background: rgb(11 11 11 / 0.15); box-shadow: inset 0 0 0 1px rgb(231 233 214 / 0.55); }
+.addrLabel { display: block; font-size: 0.7rem; color: var(--ash); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+.addrRow { display: flex; align-items: center; gap: 12px; }
+.addrText { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 0.86rem; line-height: 1.4; color: var(--paper); }
+.addrCopy { flex: none; display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: var(--paper); color: var(--night); font: 500 0.85rem var(--font-sans); cursor: pointer; transition: transform 0.15s, background 0.15s; }
+.addrCopy:hover { background: #fff; }
+.addrCopy:active { transform: scale(0.96); }
+.ticker { display: inline-block; margin-top: 10px; font-size: 0.74rem; color: var(--ash); }
+
+.inline { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; font-size: inherit; color: inherit; }
+.inlineText { min-width: 0; overflow-wrap: anywhere; }
+.inlineCopy { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--paper-2); cursor: pointer; transition: color 0.15s, background 0.15s; }
+.inlineCopy:hover { color: var(--paper); background: rgb(231 233 214 / 0.08); }
+.inlineCopy svg { width: 14px; height: 14px; }
+
+.rain { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+.coin { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; background: var(--paper); box-shadow: 0 6px 14px rgb(0 0 0 / 0.45); }
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 60; transform: translate(-50%, 140%); padding: 10px 16px; border-radius: 6px; background: var(--paper); color: var(--night); font-size: 0.92rem; transition: transform 0.35s cubic-bezier(.2,.7,.2,1); }
+.toastOn { transform: translate(-50%, 0); }

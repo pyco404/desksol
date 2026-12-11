@@ -10,7 +10,7 @@ export default function NotFound() {
       <h1>This page doesn&apos;t exist.</h1>
       <p className="muted">The link may be old, or the moment may have moved.</p>
       <p>
-        <Link href="/offline" className="btn btn-paper">
+        <Link href="/app" className="btn btn-paper">
           See this week
         </Link>
       </p>
