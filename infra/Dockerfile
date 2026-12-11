@@ -1,4 +1,5 @@
-# One backend image; the service is picked by the command (plain node, no pnpm at runtime):
+# One backend image; DESK_SERVICE=api|workers|relay picks the service (infra/start.sh).
+# Or override the command (plain node, no pnpm at runtime):
 #   api:          (default)
 #   workers:      node --import ./services/workers/dist/instrument.js services/workers/dist/runner.js
 #   price-relay:  node --import ./services/workers/dist/instrument.js services/workers/dist/price-relay.js   (devnet only)
@@ -18,4 +19,4 @@ WORKDIR /app
 COPY --from=build --chown=desk /app /app
 USER desk
 EXPOSE 8787
-CMD ["node", "--import", "./services/api/dist/instrument.js", "services/api/dist/main.js"]
+CMD ["sh", "infra/start.sh"]

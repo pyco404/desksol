@@ -1,0 +1,20 @@
+# Never upload secrets or build artefacts to Vercel
+/keys
+.env
+.env.*
+**/.env
+**/.env.*
+/target
+/test-ledger
+/tests/fixtures
+/programs
+node_modules
+**/node_modules
+**/.next
+**/dist
+**/.turbo
+**/.cache
+/brand-assets
+/docs
+scripts/.d4-state.json
+scripts/.e2e-wallets.json
