@@ -16,3 +16,4 @@ scripts/.d4-state.json
 scripts/.e2e-wallets.json
 .vercel
 .env*
+scripts/.launch-state.json
