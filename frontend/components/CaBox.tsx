@@ -3,7 +3,7 @@ import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import s from "./CaBox.module.css";
 
-const CA = "00000000000000000000000000000000000pump";
+const CA = "12uYjZJQH6dczLtowBpfC163MVmdmqG3EpZawMWwDESK";
 const TICKER = "$DESK";
 
 const STOCKS = [
