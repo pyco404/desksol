@@ -16,7 +16,7 @@ import { eq, perpTrades, symbols } from "@desk/db";
 import { buildProtectPosition, hourBookAddress, pmMarketAccounts, router } from "@desk/sdk";
 import { liquidationClearsLevel, simLiqPrice } from "@desk/quote";
 import { HOUR_DEFAULTS, PHOENIX_API_URL, PROTECTION_DEFAULTS, REFUND_DEFAULTS } from "@desk/shared";
-import { quoteSwap } from "@desk/venues";
+import { PhoenixClient, quoteSwap } from "@desk/venues";
 import type { Deps } from "../deps.js";
 import { ensureRefundWindow, hourBook, prepareTouch, touchFor, userTx } from "./hours.js";
 
@@ -40,15 +40,13 @@ interface StoredCover {
 
 /** Phoenix trader state per wallet, kept 15 s so repeat clicks don't trip Phoenix's rate limit. */
 const phxCache = new Map<string, { at: number; body: unknown }>();
+const coverPhx = new PhoenixClient();
 let markCache: { at: number; m: Map<string, number> } | null = null;
 /** Phoenix mark prices by symbol, refreshed at most every 10 s. Empty on failure. */
 async function phxMarks(): Promise<Map<string, number>> {
   if (markCache && Date.now() - markCache.at < 30_000) return markCache.m;
   try {
-    const r = await fetch(`${PHOENIX_API_URL}/v1/markets/stats/latest`, { signal: AbortSignal.timeout(6_000) });
-    if (!r.ok) return markCache?.m ?? new Map();
-    const j = (await r.json()) as { markets?: { symbol: string; mark_price: number }[] };
-    const m = new Map((j.markets ?? []).map((x) => [x.symbol, x.mark_price] as const));
+    const m = new Map((await coverPhx.latestStats()).map((x) => [x.symbol, x.mark_price] as const));
     markCache = { at: Date.now(), m };
     return m;
   } catch {

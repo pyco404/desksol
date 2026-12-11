@@ -31,7 +31,7 @@ const LEV = Number(process.env.LEV ?? 3);
 const MINT = address(process.env.MUSDC_MINT ?? "5vy1NV2ffjn7ZSuCD727tNusJQo7NhQgsRgJnQ5ZqKzk");
 const ROUTER = address(process.env.DESK_ROUTER_PROGRAM_ID ?? "C2Zd81cDDYVTBggZmcpBkMkdGhy8PDH7hP1ws7NgnuR7");
 const SIM = address(process.env.DESK_PERP_SIM_PROGRAM_ID ?? "8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3");
-const CREATOR = address(process.env.MARKET_CREATOR ?? "AVAe1qj94pNjfVKruJi8CK4SrDHDai8vwKPaNiK6iNF7");
+const CREATOR = address(process.env.MARKET_CREATOR ?? "HhSap3SwGVizXpsHEQbyUk2mwT36GGPvikQnXRBPw18R");
 const TOKEN = address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
 const api = deskApi(BASE);
 const j = (d: unknown) => (typeof d === "string" ? d : JSON.stringify(d, (_, v) => (typeof v === "bigint" ? v.toString() : v)));

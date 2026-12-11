@@ -1,4 +1,6 @@
 import { PHOENIX_API_URL, type AssetClass, type PhoenixCalendar } from "@desk/shared";
+import { phoenixGet, type CachePolicy } from "./phoenix-cache.js";
+export { configurePhoenixCache, phoenixGet, redisPhoenixStore, resetPhoenixCache, type CachePolicy, type PhoenixCacheStore } from "./phoenix-cache.js";
 export type { AssetClass };
 
 /** Subset of `GET /v1/view/exchange/markets` that desk.sol reads. */
@@ -74,28 +76,33 @@ export function isListed(m: PhoenixMarket): boolean {
   return m.marketStatus === "active" && c !== null && LISTED_ASSET_CLASSES.has(c);
 }
 
-/** Keyless Phoenix REST reader (mainnet). */
+/** Market listings change rarely; a 6 h fallback keeps sessions and calendars working through an outage. */
+const MARKETS_POLICY: CachePolicy = { freshMs: 60_000, keepMs: 6 * 3_600_000 };
+/** Prices carry their own timestamps (checked on-chain against MAX_PRICE_AGE_S), so a stale
+ *  copy can't pass for a fresh price: it only spares Phoenix the duplicate reads. */
+const PRICE_POLICY: CachePolicy = { freshMs: 3_000, keepMs: 10 * 60_000 };
+
+/** Keyless Phoenix REST reader (mainnet). Reads go through the shared cache (phoenix-cache.ts). */
 export class PhoenixClient {
   constructor(private readonly baseUrl = PHOENIX_API_URL) {}
 
-  private async get<T>(path: string): Promise<T> {
-    const res = await fetch(`${this.baseUrl}${path}`, { signal: AbortSignal.timeout(15_000) });
-    if (!res.ok) throw new Error(`Phoenix ${path}: HTTP ${res.status}`);
-    return (await res.json()) as T;
+  private get<T>(path: string, policy: CachePolicy): Promise<T> {
+    return phoenixGet<T>(this.baseUrl, path, policy);
   }
 
   markets(): Promise<PhoenixMarket[]> {
-    return this.get<PhoenixMarket[]>("/v1/view/exchange/markets");
+    return this.get<PhoenixMarket[]>("/v1/view/exchange/markets", MARKETS_POLICY);
   }
 
   async latestStats(): Promise<PhoenixStat[]> {
-    return (await this.get<{ markets: PhoenixStat[] }>("/v1/markets/stats/latest")).markets;
+    return (await this.get<{ markets: PhoenixStat[] }>("/v1/markets/stats/latest", PRICE_POLICY)).markets;
   }
 
   /** Mark price plus the mainnet slot it was read at. */
   async markPrice(symbol: string): Promise<{ price: number; slot: number }> {
     const r = await this.get<{ markPrice: { price: number; slot: number } }>(
       `/v1/market/${encodeURIComponent(symbol)}/mark-price`,
+      PRICE_POLICY,
     );
     return r.markPrice;
   }

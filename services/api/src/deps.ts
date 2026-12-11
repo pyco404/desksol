@@ -10,7 +10,7 @@ import { Connection, Keypair, PublicKey } from "@solana/web3.js";
 import { createDb, type Db } from "@desk/db";
 import { router, sim as simClient } from "@desk/sdk";
 import { MUSDC_MINT_DEVNET, PMAMM_PROGRAM_ID } from "@desk/shared";
-import { PhoenixClient, PmAmmVenue, SimClient, type SimMarketState } from "@desk/venues";
+import { configurePhoenixCache, PhoenixClient, PmAmmVenue, redisPhoenixStore, SimClient, type SimMarketState } from "@desk/venues";
 type MarketAccount = Awaited<ReturnType<PmAmmVenue["fetchMarket"]>>;
 import { PriceBook } from "./prices.js";
 
@@ -89,7 +89,7 @@ function cached<T>(ttlMs: number, load: (key: string) => Promise<T>) {
 }
 
 /** KEY_<ROLE> (JSON byte array) in hosted envs, KEYS_DIR/<role>.json locally. */
-function roleBytes(role: string): Uint8Array | null {
+export function roleBytes(role: string): Uint8Array | null {
   const file = join(import.meta.dirname, "..", "..", "..", process.env.KEYS_DIR ?? "keys", `${role}.json`);
   const raw = process.env[`KEY_${role.toUpperCase()}`] ?? (existsSync(file) ? readFileSync(file, "utf8") : null);
   return raw ? Uint8Array.from(JSON.parse(raw) as number[]) : null;
@@ -126,6 +126,7 @@ export async function createDeps(): Promise<Deps & { close: () => Promise<void> 
   const pm = new PmAmmVenue({ rpcUrl, programId: PMAMM_PROGRAM_ID, collateralMint: mint });
   const { db, close: closeDb } = createDb();
   const redis = new Redis(process.env.REDIS_URL ?? "redis://localhost:6379", { maxRetriesPerRequest: 2 });
+  configurePhoenixCache(redisPhoenixStore(redis));
   const phx = new PhoenixClient();
   const prices = new PriceBook(sim, phx);
   const creator = await loadCreator();

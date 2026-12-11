@@ -33,6 +33,7 @@ import { associatedTokenAddress, deskApi, momentAccounts, router, sim, token2022
 import { getProgramDerivedAddress } from "@solana/kit";
 import type { PositionView, RefundedQuote } from "@desk/shared";
 import { roleSigner, rpc, send } from "../lib/kit.js";
+import { PhoenixClient } from "@desk/venues";
 
 const BASE = process.env.API ?? "http://localhost:8788";
 const SYMBOL = process.env.SYMBOL ?? "AMD";
@@ -106,8 +107,8 @@ async function fundVault(): Promise<void> {
   const buf = BigInt((await rpc().getTokenAccountBalance(v.buffer).send()).value.amount);
   const want = 520_000_000n;
   if (buf >= want) return log("vault buffer ok", { buffer: Number(buf) / 1e6 });
-  const st = await (await fetch("https://perp-api.phoenix.trade/v1/markets/stats/latest")).json() as { markets: { symbol: string; mark_price: number; timestamp_ms: string }[] };
-  const s = st.markets.find((x) => x.symbol === SYMBOL)!;
+  // PhoenixClient retries Phoenix's 429s with backoff.
+  const s = (await new PhoenixClient().latestStats()).find((x) => x.symbol === SYMBOL)!;
   const [simConfig] = await sim.findConfigPda({ programAddress: SIM });
   const post = sim.getPostPricesInstruction(
     { oracleAuthority: oracle, config: simConfig, prices: [{ priceE8: BigInt(Math.round(s.mark_price * 1e8)), publishTs: BigInt(Math.floor(Number(s.timestamp_ms) / 1000)), sourceSlot: 0n }] },
@@ -173,7 +174,7 @@ try {
     { programAddress: SIM },
   );
   const postIx = { ...post, accounts: [...post.accounts, { address: t.simMarket, role: AccountRole.WRITABLE }] };
-  const m = await momentAccounts({ programs: { router: ROUTER, sim: SIM }, mint: MINT, symbol: SYMBOL, pmMarket: t.pmMarket, marketCreator: address(process.env.MARKET_CREATOR ?? "AVAe1qj94pNjfVKruJi8CK4SrDHDai8vwKPaNiK6iNF7") });
+  const m = await momentAccounts({ programs: { router: ROUTER, sim: SIM }, mint: MINT, symbol: SYMBOL, pmMarket: t.pmMarket, marketCreator: address(process.env.MARKET_CREATOR ?? "HhSap3SwGVizXpsHEQbyUk2mwT36GGPvikQnXRBPw18R") });
   const userUsdc = await associatedTokenAddress(t.user, MINT);
   const liq = await router.getLiquidateEventTradeInstructionAsync(
     { caller: keeper, trade: address(up.p.pda!), user: t.user, userUsdc, mint: MINT, simProgram: SIM, simConfig: m.simConfig, simMarket: t.simMarket, simPosition: t.perpPosition, simVault: m.simVault },

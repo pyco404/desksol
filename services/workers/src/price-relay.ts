@@ -8,7 +8,8 @@
  */
 import type { PublicKey } from "@solana/web3.js";
 import { MAX_PRICE_AGE_S } from "@desk/shared";
-import { PhoenixClient, toPriceE8, type RelayEntry } from "@desk/venues";
+import { Redis } from "ioredis";
+import { configurePhoenixCache, PhoenixClient, redisPhoenixStore, toPriceE8, type RelayEntry } from "@desk/venues";
 import { chunk, connect, loadRole, log, sendTx, simClient, sleep } from "./lib/chain.js";
 
 /** Post often enough that a price is never older than MAX_PRICE_AGE_S (60 s) on-chain. */
@@ -24,6 +25,8 @@ function relayIo() {
   if (!io) {
     const conn = connect();
     const oracle = loadRole("oracle");
+    const redis = new Redis(process.env.REDIS_URL ?? "redis://localhost:6379", { maxRetriesPerRequest: 2, lazyConnect: true });
+    configurePhoenixCache(redisPhoenixStore(redis));
     io = { conn, oracle, sim: simClient(conn, oracle), phx: new PhoenixClient() };
   }
   return io;

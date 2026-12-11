@@ -12,7 +12,7 @@ import { address } from "@solana/kit";
 import { createDb, protectionMarkets } from "@desk/db";
 import { router } from "@desk/sdk";
 import { hourlyUpdownOn, PMAMM_PROGRAM_ID, PROTECTION_DEFAULTS } from "@desk/shared";
-import { PmAmmVenue } from "@desk/venues";
+import { configurePhoenixCache, PmAmmVenue, redisPhoenixStore } from "@desk/venues";
 import { runCalendarSync } from "./calendar-sync.js";
 import { connect, env, loadRole, log, simClient } from "./lib/chain.js";
 import { allTrades, roleSigner, rpc } from "./lib/kit.js";
@@ -38,6 +38,7 @@ export async function createCtx(): Promise<Ctx & { close: () => Promise<void>; r
   const conn = connect();
   const { db, close } = createDb();
   const redis = new Redis(process.env.REDIS_URL ?? "redis://localhost:6379", { maxRetriesPerRequest: 2 });
+  configurePhoenixCache(redisPhoenixStore(redis));
   return {
     db,
     redis,
