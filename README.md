@@ -128,11 +128,12 @@ Tested: Rust tests including a grid of 1,000+ liquidation cases, LiteSVM against
 
 | Program | Address |
 |---|---|
-| `desk_router` | `CaTBesYqZ4siccy7bPcTPBvpJLQVv16Gf91uhVjhqfRE` |
-| `desk_perp_sim` | `FpDtebYJHyH9o2XvXn93zmCakbCkHRKaNmCbajB19vba` |
-| `desk_vault` | `HB4DGRJw3Bxgemg9Zc74fgw8EiKQzPyBaXi7azPsNpUy` |
-| `desk_spot` | `Cmk8HfFGD4wBNaFJtKGVns4ziAmLRo4bHnKPftSgHkNp` |
+| `desk_router` | `C2Zd81cDDYVTBggZmcpBkMkdGhy8PDH7hP1ws7NgnuR7` |
+| `desk_perp_sim` | `8t5EEW3sS7TFeLtwNVyqVs1RqafKyj9VB3UDGQBCBpe3` |
+| `desk_vault` | `EQm6QCiX1zHDhvDpx52Q9HZRdeDe1tgiqTv5h85Qoza7` |
+| `desk_spot` | `sMu8U4xut6BpfxmHRt9L1hD9BRv5aKgevS5AerFrCbC` |
 | pm-AMM *(not ours)* | `GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y` |
+| Test USDC mint | `5vy1NV2ffjn7ZSuCD727tNusJQo7NhQgsRgJnQ5ZqKzk` |
 
 > Devnet, test USDC. Prices, markets and trader state are real Phoenix.
 
